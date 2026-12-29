@@ -129,6 +129,35 @@
       sparkles: true,
       accent: '#ffd400',
       glow: 'rgba(255,212,0,.5)'
+    },
+    // Metroid Ravenous (enero 2027). Paleta tomada del arte oficial: cielo
+    // turquesa alienigena, rocas azul profundo, energia rosa neon y el visor
+    // amarillo-verde de Samus (que hace de color de CTA).
+    metroid: {
+      vars: {
+        background: '215 60% 6%',
+        card: '212 50% 10%',
+        'card-2': '212 50% 12%',
+        popover: '212 50% 10%',
+        primary: '326 100% 58%',
+        'primary-foreground': '0 0% 100%',
+        secondary: '215 45% 15%',
+        muted: '212 30% 18%',
+        'muted-foreground': '190 20% 74%',
+        accent: '172 85% 48%',
+        'accent-foreground': '215 60% 6%',
+        border: '200 45% 24%',
+        input: '212 40% 13%',
+        ring: '326 100% 58%',
+        cta: '68 100% 55%',
+        'cta-foreground': '215 60% 6%'
+      },
+      gradient: 'linear-gradient(160deg,#04141f 0%,#07324a 48%,#0f766e 125%)',
+      banner: '', // sin cinta superior: la campana va en el hero de la home
+      emojis: [],
+      motes: true,
+      accent: '#ff2aaa',
+      glow: 'rgba(255,42,170,.5)'
     }
   };
 
@@ -157,10 +186,11 @@
       extra =
         '#hc-lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:70;pointer-events:none;display:flex;justify-content:space-between;padding:0 6px}' +
         '#hc-lights:before{content:"";position:absolute;left:0;right:0;top:-6px;height:20px;border-bottom:2px solid #222;border-radius:0 0 50% 50%/0 0 100% 100%}' +
-        '.hc-bulb{position:relative;width:11px;height:17px;margin-top:11px;border-radius:50% 50% 55% 55%;animation:hc-twinkle 1.6s ease-in-out infinite}' +
+        '.hc-bulb{position:relative;width:11px;height:17px;margin-top:11px;border-radius:50% 50% 55% 55%}' +
+        '.hc-bulb:nth-child(odd){animation:hc-twinkle 3.6s ease-in-out infinite}' +
         '.hc-bulb:before{content:"";position:absolute;left:3px;top:-5px;width:5px;height:6px;background:#2b2b2b;border-radius:2px}' +
-        '@keyframes hc-twinkle{0%,100%{opacity:1;filter:brightness(1.3)}50%{opacity:.4;filter:brightness(.8)}}' +
-        '.hc-snow{position:absolute;top:-4vh;border-radius:50%;background:#fff;opacity:.85;animation:hc-snowfall linear infinite;box-shadow:0 0 6px rgba(255,255,255,.8)}' +
+        '@keyframes hc-twinkle{0%,100%{opacity:1}50%{opacity:.55}}' +
+        '.hc-snow{position:absolute;top:-4vh;border-radius:50%;background:#fff;opacity:.85;animation:hc-snowfall linear infinite}' +
         '@keyframes hc-snowfall{0%{transform:translate3d(0,-4vh,0)}50%{transform:translate3d(24px,52vh,0)}100%{transform:translate3d(-16px,108vh,0)}}' +
         '#hc-festive-banner{background:repeating-linear-gradient(135deg,#c8102e 0 14px,#a50d25 14px 28px);padding:26px 40px 8px !important}';
     }
@@ -174,6 +204,15 @@
         'html[data-festive="blackfriday"] p,html[data-festive="blackfriday"] span,html[data-festive="blackfriday"] li,html[data-festive="blackfriday"] a,html[data-festive="blackfriday"] label,html[data-festive="blackfriday"] small{text-shadow:0 1px 3px rgba(0,0,0,.8)}' +
         '.hc-spark{position:absolute;border-radius:50%;background:#ffe45c;opacity:0;animation:hc-glint ease-in-out infinite;box-shadow:0 0 8px 2px rgba(255,212,0,.85),0 0 22px 6px rgba(255,212,0,.35)}' +
         '@keyframes hc-glint{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.15)}}';
+    }
+    if (name === 'metroid') {
+      // Lineas de escaneo del visor (muy tenues) + particulas de energia que suben.
+      extra +=
+        'html[data-festive="metroid"] body:after{content:"";position:fixed;inset:0;z-index:39;pointer-events:none;' +
+          'background:repeating-linear-gradient(0deg,rgba(0,255,220,.035) 0 1px,transparent 1px 4px)}' +
+        'html[data-festive="metroid"] h1,html[data-festive="metroid"] h2,html[data-festive="metroid"] h3{text-shadow:0 2px 6px rgba(0,0,0,.85),0 0 18px rgba(255,42,170,.4)}' +
+        '.hc-mote{position:absolute;bottom:-4vh;border-radius:50%;opacity:0;animation:hc-rise linear infinite}' +
+        '@keyframes hc-rise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.9}100%{transform:translate3d(34px,-112vh,0);opacity:0}}';
     }
     if (t.bgImage) {
       extra +=
@@ -196,13 +235,13 @@
       '#hc-festive-banner button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;' +
         'color:#fff;font-size:16px;cursor:pointer;opacity:.8}' +
       '#hc-festive-layer{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}' +
-      '.hc-fx{position:absolute;top:-8vh;will-change:transform;animation:hc-fall linear infinite;filter:drop-shadow(0 0 6px ' + t.glow + ')}' +
+      '.hc-fx{position:absolute;top:-8vh;will-change:transform;animation:hc-fall linear infinite}' +
       '@keyframes hc-fall{0%{transform:translate3d(0,-8vh,0) rotate(0)}50%{transform:translate3d(30px,55vh,0) rotate(180deg)}100%{transform:translate3d(-20px,112vh,0) rotate(360deg)}}' +
       '.hc-corner{position:fixed;top:0;width:110px;height:110px;pointer-events:none;z-index:41;opacity:.4}' +
       '.hc-corner.l{left:0}.hc-corner.r{right:0;transform:scaleX(-1)}' +
       'html[data-festive="' + name + '"] a:hover,html[data-festive="' + name + '"] button:hover{text-shadow:0 0 12px ' + t.glow + '}' +
       '@media (max-width:640px){.hc-corner{width:70px;height:70px}}' +
-      '@media (prefers-reduced-motion:reduce){.hc-fx,.hc-snow,.hc-spark{animation:none;display:none}.hc-bulb{animation:none}}'
+      '@media (prefers-reduced-motion:reduce){.hc-fx,.hc-snow,.hc-spark,.hc-mote{animation:none;display:none}.hc-bulb{animation:none!important}}'
     );
   }
 
@@ -244,19 +283,22 @@
         document.body.insertBefore(b, document.body.firstChild);
       }
 
-      // Capa de elementos cayendo (liviana: 14 nodos).
+      // Capa de elementos cayendo, moderada: menos aun en celular.
+      var phone = window.innerWidth <= 640;
+      var falling = phone ? 3 : 5;
+      var flakes = phone ? 8 : 14;
       var layer = document.createElement('div');
       layer.id = 'hc-festive-layer';
       layer.setAttribute('aria-hidden', 'true');
-      for (var i = 0; i < (t.emojis.length ? 14 : 0); i++) {
+      for (var i = 0; i < (t.emojis.length ? falling : 0); i++) {
         var s = document.createElement('span');
         s.className = 'hc-fx';
         s.textContent = t.emojis[i % t.emojis.length];
-        s.style.left = (i * 7.3 + (i % 3) * 2) % 98 + 'vw';
+        s.style.left = (i * 100 / falling + 6) + 'vw';
         s.style.fontSize = 16 + (i % 4) * 7 + 'px';
-        s.style.animationDuration = 14 + (i % 5) * 4 + 's';
-        s.style.animationDelay = -(i * 2.1) + 's';
-        s.style.opacity = '.75';
+        s.style.animationDuration = 22 + (i % 5) * 4 + 's';
+        s.style.animationDelay = -(i * 5.3) + 's';
+        s.style.opacity = '.6';
         layer.appendChild(s);
       }
       if (t.sparkles) {
@@ -273,15 +315,32 @@
           layer.appendChild(sp);
         }
       }
+      if (t.motes) {
+        // Particulas de energia (rosa y turquesa) que suben despacio: 24 puntos.
+        var moteCols = ['#ff2aaa', '#2af5dc'];
+        for (var m = 0; m < 24; m++) {
+          var mote = document.createElement('span');
+          mote.className = 'hc-mote';
+          var md = 2 + (m % 3);
+          var mc = moteCols[m % 2];
+          mote.style.width = mote.style.height = md + 'px';
+          mote.style.background = mc;
+          mote.style.boxShadow = '0 0 8px 2px ' + mc;
+          mote.style.left = (m * 11.3 + (m % 4) * 6) % 98 + 'vw';
+          mote.style.animationDuration = 11 + (m % 6) * 3 + 's';
+          mote.style.animationDelay = -(m * 1.3) + 's';
+          layer.appendChild(mote);
+        }
+      }
       if (t.snow) {
-        for (var j = 0; j < 40; j++) {
+        for (var j = 0; j < flakes; j++) {
           var f = document.createElement('span');
           f.className = 'hc-snow';
           var sz = 3 + (j % 4) * 2;
           f.style.width = f.style.height = sz + 'px';
-          f.style.left = (j * 2.6 + (j % 5)) % 100 + 'vw';
-          f.style.animationDuration = 9 + (j % 7) * 2 + 's';
-          f.style.animationDelay = -(j * 0.9) + 's';
+          f.style.left = (j * 100 / flakes + (j % 5)) % 100 + 'vw';
+          f.style.animationDuration = 14 + (j % 7) * 2 + 's';
+          f.style.animationDelay = -(j * 2.3) + 's';
           layer.appendChild(f);
         }
       }
@@ -292,12 +351,12 @@
         lights.id = 'hc-lights';
         lights.setAttribute('aria-hidden', 'true');
         var cols = ['#ff2a2a', '#ffd23f', '#2ecc71', '#3aa0ff'];
-        var n = Math.max(12, Math.round(window.innerWidth / 38));
+        var n = Math.max(8, Math.round(window.innerWidth / 60));
         for (var k = 0; k < n; k++) {
           var bulb = document.createElement('span');
           bulb.className = 'hc-bulb';
           bulb.style.background = cols[k % 4];
-          bulb.style.boxShadow = '0 0 10px 2px ' + cols[k % 4];
+          bulb.style.boxShadow = '0 0 6px 1px ' + cols[k % 4];
           bulb.style.animationDelay = (k % 4) * 0.4 + 's';
           lights.appendChild(bulb);
         }
