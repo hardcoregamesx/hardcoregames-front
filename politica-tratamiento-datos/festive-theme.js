@@ -46,7 +46,7 @@
         'cta-foreground': '20 45% 6%'
       },
       gradient: 'linear-gradient(135deg,#2a0845 0%,#7a2e00 55%,#ff7a00 120%)',
-      banner: '🎃 Halloween en Hardcore Games · ofertas de terror 👻',
+      banner: '', // sin cinta superior: empujaba la pagina al cargar (CLS)
       emojis: ['🦇', '🎃', '👻', '🕷️', '🦇', '💀'],
       accent: '#ff7a00',
       glow: 'rgba(255,122,0,.45)'
@@ -97,7 +97,7 @@
         'cta-foreground': '150 55% 7%'
       },
       gradient: 'linear-gradient(160deg,#0d5c36 0%,#0a3d25 45%,#a50f26 130%)',
-      banner: '🎄 Navidad en Hardcore Games · regala juegos 🎁',
+      banner: '', // sin cinta superior: empujaba la pagina al cargar (CLS)
       emojis: ['🎄', '🎁', '⭐', '🔔', '🎅', '🦌'],
       snow: true,
       lights: true,
@@ -184,11 +184,11 @@
     var extra = '';
     if (t.lights) {
       extra =
-        '#hc-lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:70;pointer-events:none;display:flex;justify-content:space-between;padding:0 6px}' +
-        '#hc-lights:before{content:"";position:absolute;left:0;right:0;top:-6px;height:20px;border-bottom:2px solid #222;border-radius:0 0 50% 50%/0 0 100% 100%}' +
-        '.hc-bulb{position:relative;width:11px;height:17px;margin-top:11px;border-radius:50% 50% 55% 55%}' +
+        '#hc-lights{position:fixed;top:0;left:0;right:0;height:16px;z-index:70;pointer-events:none;display:flex;justify-content:space-between;padding:0 6px}' +
+        '#hc-lights:before{content:"";position:absolute;left:0;right:0;top:-14px;height:18px;border-bottom:1px solid #222;border-radius:0 0 50% 50%/0 0 100% 100%}' +
+        '.hc-bulb{position:relative;width:7px;height:10px;margin-top:3px;border-radius:50% 50% 55% 55%}' +
         '.hc-bulb:nth-child(odd){animation:hc-twinkle 3.6s ease-in-out infinite}' +
-        '.hc-bulb:before{content:"";position:absolute;left:3px;top:-5px;width:5px;height:6px;background:#2b2b2b;border-radius:2px}' +
+        '.hc-bulb:before{content:"";position:absolute;left:2px;top:-3px;width:3px;height:4px;background:#2b2b2b;border-radius:2px}' +
         '@keyframes hc-twinkle{0%,100%{opacity:1}50%{opacity:.55}}' +
         '.hc-snow{position:absolute;top:-4vh;border-radius:50%;background:#fff;opacity:.85;animation:hc-snowfall linear infinite}' +
         '@keyframes hc-snowfall{0%{transform:translate3d(0,-4vh,0)}50%{transform:translate3d(24px,52vh,0)}100%{transform:translate3d(-16px,108vh,0)}}' +
